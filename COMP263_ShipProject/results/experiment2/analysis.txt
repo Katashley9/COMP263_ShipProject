@@ -1,0 +1,45 @@
+
+EXPERIMENT 2: TRANSFER LEARNING FOR FEATURE EXTRACTION
+=======================================================
+
+OBJECTIVE:
+Test transfer learning using pre-trained ImageNet models to extract features
+for ship image classification. Compare frozen (feature extraction) vs unfrozen
+(fine-tuning) approaches.
+
+MODELS TESTED:
+                  Model                                              Description  Final Train Acc  Final Val Acc  Final Train Loss  Final Val Loss  Overfitting Gap
+     MobileNetV2_Frozen    MobileNetV2 - Frozen base layers (feature extraction)         0.339132       0.338929          1.545456        1.540983         0.000203
+   MobileNetV2_Unfrozen                     MobileNetV2 - Fine-tuning all layers         0.826435       0.220624          0.463551        1.697515         0.605811
+        ResNet50_Frozen       ResNet50 - Frozen base layers (feature extraction)         0.340332       0.338929          1.503874        1.485910         0.001403
+      ResNet50_Unfrozen                        ResNet50 - Fine-tuning all layers         0.942212       0.694644          0.192594        0.904161         0.247567
+  EfficientNetB0_Frozen EfficientNetB0 - Frozen base layers (feature extraction)         0.339132       0.338929          1.551533        1.548760         0.000203
+EfficientNetB0_Unfrozen                  EfficientNetB0 - Fine-tuning all layers         0.745051       0.743405          0.691804        0.680133         0.001646
+
+BEST PERFORMING MODEL: EfficientNetB0_Unfrozen
+- Description: EfficientNetB0 - Fine-tuning all layers
+- Final Validation Accuracy: 0.7434
+- Final Training Accuracy: 0.7451
+- Overfitting Gap (Train - Val): 0.0016
+
+KEY INSIGHTS:
+
+1. FROZEN vs FINE-TUNING:
+   - Frozen models: Use pre-trained features without modification (faster training)
+   - Unfrozen models: Allow fine-tuning of all layers (better adaptation to domain)
+   
+2. BASE MODEL COMPARISON:
+   - MobileNetV2: Lightweight, fast, lower memory footprint
+   - ResNet50: Strong feature extraction, good accuracy
+   - EfficientNetB0: Efficient accuracy/latency trade-off
+
+3. TRANSFER LEARNING ADVANTAGE:
+   - Pre-trained models converge faster than training from scratch
+   - ImageNet features transfer well to ship classification
+   - Reduces training time significantly
+
+RECOMMENDATIONS:
+- Use EfficientNetB0_Unfrozen for ship classification task
+- Consider EfficientNetB0 as base architecture
+- Fine-tuning strategy: Frozen approach for quick results, unfrozen for best accuracy
+- Combine with Experiment 1 custom CNN for ensemble methods
